@@ -1,0 +1,18 @@
+:root {
+  /* Corporate Milk-White B2B Palette */
+  --color-milk: #faf7f0;
+  --color-surface: #ffffff;
+  --color-panel: #f2eee5;
+  --color-line: #e4ded2;
+  --color-ink: #15171b;
+  --color-grey: #5a5f69;
+  --color-accent: #e8590c;
+  --color-accent-hover: #c94a06;
+
+  /* Typography */
+  --font-heading: var(--font-sora), system-ui, -apple-system, sans-serif;
+  --font-body: var(--font-inter), system-ui, -apple-system, sans-serif;
+
+  /* Motion */
+  --ease-glass: cubic-bezier(0.22, 1, 0.36, 1);
+}

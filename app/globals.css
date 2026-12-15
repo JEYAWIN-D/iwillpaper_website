@@ -1,0 +1,209 @@
+@import '../styles/tokens.css';
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    background-color: var(--color-milk);
+    color: var(--color-ink);
+    font-family: var(--font-body);
+    scroll-behavior: auto;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  body {
+    background-color: var(--color-milk);
+    color: var(--color-ink);
+    font-size: 17px;
+    line-height: 1.65;
+    overflow-x: clip;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    font-family: var(--font-heading);
+    letter-spacing: -0.025em;
+  }
+
+  ::selection {
+    background-color: var(--color-accent);
+    color: #ffffff;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-accent);
+    outline-offset: 3px;
+  }
+}
+
+@layer utilities {
+  .container-site {
+    width: 100%;
+    max-width: 1280px;
+    margin-left: auto;
+    margin-right: auto;
+    padding-left: clamp(1rem, 2.5vw, 2rem);
+    padding-right: clamp(1rem, 2.5vw, 2rem);
+  }
+
+  /* 3D Perspective Section Wrapper */
+  .perspective-1200 {
+    perspective: 1200px;
+  }
+
+  .preserve-3d {
+    transform-style: preserve-3d;
+  }
+
+  /* Glass Hover Card (Milk-White + Burnt Orange Spotlight) */
+  .glass-card {
+    position: relative;
+    overflow: hidden;
+    background: #ffffff;
+    border: 1px solid #e4ded2;
+    border-radius: 14px;
+    box-shadow: 0 12px 32px -16px rgba(21, 23, 27, 0.12);
+    transition:
+      transform 350ms var(--ease-glass),
+      border-color 350ms var(--ease-glass),
+      box-shadow 350ms var(--ease-glass),
+      background-color 350ms var(--ease-glass);
+  }
+
+  @supports (backdrop-filter: blur(14px)) {
+    .glass-card:hover {
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      background: rgba(255, 255, 255, 0.72);
+    }
+  }
+
+  .glass-card::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    opacity: 0;
+    background: radial-gradient(
+      320px circle at var(--mx, 50%) var(--my, 50%),
+      rgba(232, 89, 12, 0.12),
+      transparent 70%
+    );
+    transition: opacity 350ms var(--ease-glass);
+  }
+
+  .glass-card:hover {
+    transform: translateY(-8px);
+    border-color: rgba(232, 89, 12, 0.55);
+    box-shadow:
+      0 20px 44px -16px rgba(21, 23, 27, 0.18),
+      0 0 0 1px rgba(232, 89, 12, 0.18);
+  }
+
+  .glass-card:hover::before {
+    opacity: 1;
+  }
+
+  /* Orange Underline Link */
+  .link-underline {
+    position: relative;
+    display: inline-block;
+  }
+
+  .link-underline::after {
+    content: '';
+    position: absolute;
+    left: 0;
+    bottom: -2px;
+    width: 100%;
+    height: 2px;
+    background-color: var(--color-accent);
+    transform: scaleX(0);
+    transform-origin: right center;
+    transition: transform 320ms var(--ease-glass);
+  }
+
+  .link-underline:hover::after,
+  .link-underline:focus-visible::after {
+    transform: scaleX(1);
+    transform-origin: left center;
+  }
+}
+
+/* Marquee Animations */
+@keyframes marquee-scroll {
+  0% {
+    transform: translateX(0%);
+  }
+  100% {
+    transform: translateX(-50%);
+  }
+}
+
+@keyframes marquee-scroll-reverse {
+  0% {
+    transform: translateX(-50%);
+  }
+  100% {
+    transform: translateX(0%);
+  }
+}
+
+.animate-marquee {
+  display: flex;
+  width: max-content;
+  animation: marquee-scroll 36s linear infinite;
+}
+
+.animate-marquee-reverse {
+  display: flex;
+  width: max-content;
+  animation: marquee-scroll-reverse 40s linear infinite;
+}
+
+.marquee-wrapper:hover .animate-marquee,
+.marquee-wrapper:hover .animate-marquee-reverse,
+.marquee-wrapper:focus-within .animate-marquee,
+.marquee-wrapper:focus-within .animate-marquee-reverse {
+  animation-play-state: paused;
+}
+
+/* Slow Ken Burns Zoom for Hero Panels */
+@keyframes ken-burns {
+  0% {
+    transform: scale(1) translate3d(0, 0, 0);
+  }
+  100% {
+    transform: scale(1.07) translate3d(-1%, -1%, 0);
+  }
+}
+
+.animate-ken-burns {
+  animation: ken-burns 14s ease-out infinite alternate;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-marquee,
+  .animate-marquee-reverse,
+  .animate-ken-burns {
+    animation: none !important;
+  }
+
+  .glass-card:hover {
+    transform: none;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
